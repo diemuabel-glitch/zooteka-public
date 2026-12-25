@@ -1,65 +1,184 @@
 <!doctype html>
 <html lang="fr">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2a1f9e">
-  <meta name="description" content="Zooteka prépare sa marketplace locale pour acheter et vendre à Kinshasa.">
-  <title>Zooteka — bientôt à Kinshasa</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
-  <style>
-    :root{--bg:#f1f3f9;--card:#fff;--ink:#17163a;--mut:#5d5c7a;--pri:#3b2fc9;--tag:#ffb627;--line:#d9dbea}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
-    header,main,footer{max-width:960px;margin:auto;padding:16px}
-    header{display:flex;align-items:center;justify-content:space-between}
-    .brand{display:flex;align-items:center;gap:10px;color:var(--pri);font-size:1.55rem;font-weight:800}
-    .brand svg{width:44px}
-    .status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mut);font-size:.85rem}
-    .hero{position:relative;overflow:hidden;margin:22px 0 18px;padding:clamp(28px,6vw,58px);border-radius:26px;background:linear-gradient(135deg,#2a1f9e,#713bc6);color:#fff}
-    .hero h1{max-width:650px;margin:0 0 12px;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.04;letter-spacing:-.04em}
-    .hero h1 em{color:var(--tag);font-style:normal}
-    .hero p{max-width:560px;color:#e3e0ff;font-size:1.1rem}
-    .hero .icons{position:absolute;right:7%;top:24%;font-size:clamp(2rem,5vw,3.8rem);filter:drop-shadow(0 8px 14px #0003)}
-    .hero .icons span{display:block;animation:float 2.4s ease-in-out infinite alternate}
-    .hero .icons span:nth-child(2){animation-delay:-.8s}.hero .icons span:nth-child(3){animation-delay:-1.6s}
-    .intro{margin:36px 0 16px}.intro h2{font-size:1.8rem;margin-bottom:6px}.intro p{color:var(--mut)}
-    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .card{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #17163a0c}
-    .icon{font-size:2rem}.card h3{margin:10px 0 6px}.card p{margin:0;color:var(--mut)}
-    .notice{margin:24px 0;padding:16px 18px;border-left:4px solid var(--tag);border-radius:10px;background:#fff3c4}
-    footer{padding-top:30px;padding-bottom:30px;color:var(--mut);font-size:.9rem}
-    @keyframes float{to{transform:translateY(-10px) rotate(8deg)}}
-    @media(max-width:640px){header,main,footer{padding:12px}.hero{padding:28px 20px}.hero .icons{right:12px;top:auto;bottom:15px;opacity:.72}.grid{grid-template-columns:1fr}.status{font-size:.75rem}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zooteka — vente entre particuliers</title>
+<meta name="theme-color" content="#17163a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3f9;--card:#fff;--ink:#17163a;--mut:#5d5c7a;--pri:#3b2fc9;--on:#fff;--tag:#ffb627;--line:#d9dbea}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Bricolage Grotesque",system-ui,sans-serif;padding-bottom:86px}
+header,main{max-width:960px;margin:auto;padding:14px 16px}header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}h1,h2,h3,p{margin-top:0}h1{display:flex;align-items:center;gap:8px;margin:0;color:var(--pri);font-size:2rem}h2{margin:18px 0 10px}h3{margin:5px 0}small,p{color:var(--mut)}nav{display:flex;gap:6px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;color:var(--ink);border:1px solid var(--line);background:var(--card);border-radius:99px;padding:9px 13px;max-width:100%}textarea{border-radius:12px}button{cursor:pointer;font-weight:700}button.p,button[aria-pressed=true]{background:var(--pri);color:var(--on);border-color:var(--pri)}button:hover{transform:translateY(-1px)}:focus-visible{outline:3px solid var(--tag);outline-offset:2px}
+.brand{width:44px;height:44px}.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#3222a5,#713bc6);color:#fff;border-radius:22px;padding:26px 80px 26px 20px;margin:12px 0 18px}.hero h2{margin:0;font-size:clamp(1.5rem,5vw,2.5rem);line-height:1.1}.hero em{color:var(--tag);font-style:normal}.hero p{color:#dcd9ff}.hero i{position:absolute;right:18px;font-style:normal;font-size:2.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}.card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 2px 10px #17163a14}.ph{aspect-ratio:1;display:grid;place-items:center;font-size:4.5rem;background:var(--line);overflow:hidden}.ph img{width:100%;height:100%;object-fit:cover}.bd{padding:10px 12px 14px;display:grid;gap:5px}.price{background:var(--tag);color:#17163a;width:max-content;font-weight:800;padding:3px 12px 3px 20px;margin-top:-28px;clip-path:polygon(12px 0,100% 0,100% 100%,12px 100%,0 50%)}
+.row,.ticket{background:var(--card);border-radius:12px;padding:10px 14px;margin:8px 0}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ticket{border:1px solid var(--line)}.form{display:grid;gap:10px;max-width:460px}.form input,.form select,.form textarea{width:100%}.msg{background:#fff3c4;border-left:4px solid var(--tag);padding:10px 14px;border-radius:8px}
+.steps{display:flex;gap:4px;list-style:none;padding:0}.steps li{flex:1;border-top:5px solid var(--line);font-size:.78rem;color:var(--mut)}.steps li.on{border-color:var(--pri);color:var(--ink)}.wallet{background:linear-gradient(135deg,#3b2fc9,#8b3fd6);color:#fff;border-radius:22px;padding:22px}.wallet small,.wallet p{color:#dcd9ff}.wallet b{font-size:2.6rem}.post{background:var(--card);border-radius:16px;padding:14px;margin:10px 0}.post img{max-width:100%;border-radius:12px}.av{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--tag);color:#17163a;font-weight:800}
+.kpi{display:flex;flex-wrap:wrap;gap:10px}.kpi div{background:var(--card);border-radius:10px;padding:10px 14px;flex:1;min-width:130px}.kpi b{display:block;font-size:1.8rem;color:var(--pri)}
+#dock{position:fixed;bottom:0;left:0;right:0;z-index:10;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}#dock button{border:0;display:grid;justify-items:center;padding:5px 12px}#dock small{color:inherit}
+#call{position:fixed;inset:0;z-index:30;background:#17163af5;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px}#call p,#call small{color:#dcd9ff}.hidden{display:none!important}.toast{position:fixed;bottom:90px;left:16px;right:16px;z-index:40}
+@media(max-width:600px){header,main{padding-left:12px;padding-right:12px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.hero{padding:22px 56px 22px 16px}.bd{padding:8px}.bd h3{font-size:.95rem}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="26" fill="#3b2fc9"/><path d="M28 31H71L29 69H72" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="8" fill="#ffb627"/><circle cx="72" cy="69" r="8" fill="#ffb627"/></svg>
-      Zooteka
-    </div>
-    <span class="status">Ouverture en préparation</span>
-  </header>
-  <main>
-    <section class="hero">
-      <h1>Les bonnes affaires trouvent <em>leur place.</em></h1>
-      <p>Zooteka prépare une marketplace de proximité pour acheter et vendre entre particuliers à Kinshasa.</p>
-      <div class="icons" aria-hidden="true"><span>👟</span><span>🎧</span><span>👜</span></div>
-    </section>
-    <section class="intro">
-      <h2>Une nouvelle façon de vendre local</h2>
-      <p>Un espace pensé pour les vendeurs, les acheteurs et les livreurs de Kinshasa.</p>
-    </section>
-    <section class="grid" aria-label="Fonctionnalités prévues">
-      <article class="card"><div class="icon" aria-hidden="true">🛍️</div><h3>Articles de particuliers</h3><p>Vêtements, électronique, maison et trouvailles du quotidien.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">📍</div><h3>Près de chez vous</h3><p>Une expérience conçue autour des communes de Kinshasa.</p></article>
-      <article class="card"><div class="icon" aria-hidden="true">📦</div><h3>Livraison suivie</h3><p>Un parcours de livraison sécurisé est en préparation.</p></article>
-    </section>
-    <p class="notice"><strong>Version de lancement :</strong> les comptes, annonces, commandes et paiements ne sont pas encore activés sur cette page. Ils seront disponibles après la mise en service de l’API et de la base de données.</p>
-  </main>
-  <footer>© Zooteka · Kinshasa</footer>
+<header><h1><svg class="brand" viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="26" fill="#3b2fc9"/><path d="M28 31H71L29 69H72" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="8" fill="#ffb627"/><circle cx="72" cy="69" r="8" fill="#ffb627"/></svg>Zooteka</h1><nav id="roles"></nav></header>
+<main id="app"></main>
+<script>
+const KEY="zooteka-v1";
+const CAT=["Vêtements","Électronique","Maison","Beauté","Autre"];
+const ICO=["👕","📱","🪑","💄","📦"];
+const ST=["Commandée","Attribuée","En livraison","Livrée"];
+const R={client:"Acheteur / vendeur",livreur:"Livreur",it:"IT",admin:"Administrateur"};
+function seed(){
+ return {me:0,fee:3,log:[],orders:[],posts:[{id:1,u:1,r:5,t:"Ma commande est arrivée en parfait état.",likes:[2,3],com:[]}],
+ users:[
+  {id:1,n:"Amina",r:"client",ok:true,login:"amina",pw:"123456",com:"Gombe",tel:"+243812000101",adr:"Av. du 30 Juin",w:18,ps:"amina_cd"},
+  {id:2,n:"Jonas",r:"client",ok:true,login:"jonas",pw:"123456",com:"Limete",tel:"+243812000102",adr:"Av. Kasa-Vubu",w:42,ps:"jonas_cd"},
+  {id:3,n:"Grâce",r:"client",ok:true,login:"grace",pw:"123456",com:"Lemba",tel:"+243812000103",adr:"Quartier Mabanga",w:25,ps:"grace_cd"},
+  {id:4,n:"Administrateur",r:"admin",ok:true,login:"admin",pw:"admin123",com:"Gombe",w:0},
+  {id:5,n:"Équipe IT",r:"it",ok:true,login:"it",pw:"it123",com:"Gombe",w:0},
+  {id:6,n:"Patrick",r:"livreur",ok:true,login:"livreur",pw:"livreur123",com:"Kalamu",tel:"+243810123456",w:12}
+ ],
+ items:[
+  {id:1,t:"Veste en jean",d:"Taille M, très bon état",p:18,c:"Vêtements",s:2,e:"🧥",img:"",ok:true},
+  {id:2,t:"Smartphone 128 Go",d:"Chargeur inclus, écran sans rayure",p:95,c:"Électronique",s:3,e:"📱",img:"",ok:true},
+  {id:3,t:"Chaise en bois",d:"Solide et confortable",p:22,c:"Maison",s:2,e:"🪑",img:"",ok:true},
+  {id:4,t:"Sac à main",d:"Porté deux fois",p:15,c:"Beauté",s:3,e:"👜",img:"",ok:true}
+ ]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}S=S||seed();
+let mode="Connexion",tab="Acheter",q="",cat="Toutes",sort="Recent",buying=0,photo="",page="",rep=0,msg="",feed="Tous";
+const $=s=>document.querySelector(s);
+const val=s=>$(s).value.trim();
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const norm=s=>s.toLowerCase().replace(/\s/g,"");
+const user=id=>S.users.find(u=>u.id===id),item=id=>S.items.find(i=>i.id===i);
+// Avoid shadowing item after user helper
+const getItem=id=>S.items.find(i=>i.id===id);
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function log(t){S.log||(S.log=[]);S.log.unshift(new Date().toLocaleString("fr-FR")+" : "+t)}
+const money=x=>(x||0).toFixed(2)+" $";
+function move(id,v,t){const u=user(id);u.w=Math.round(((u.w||0)+v)*100)/100;(u.tx||(u.tx=[])).unshift([new Date().toLocaleDateString("fr-FR"),t,v])}
+function toast(t){let d=document.createElement("p");d.className="toast msg";d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2800)}
+function tabs(a,l,cur){return '<nav>'+l.map(x=>`<button data-a="${a}" data-id="${x}" aria-pressed="${x===cur}">${esc(x)}</button>`).join("")+"</nav>"}
+function btn(a,l,id="",cls=""){return `<button class="${cls}" data-a="${a}" data-id="${id}">${l}</button>`}
+function field(id,label,type="text",value=""){return `<input id="${id}" type="${type}" placeholder="${label}" value="${esc(value)}" aria-label="${label}">`}
+function opt(values,sel){return values.map(x=>`<option value="${x}" ${x===sel?"selected":""}>${esc(x)}</option>`).join("")}
+function cards(){
+ const me=user(S.me);
+ let a=S.items.filter(i=>i.ok&&(i.t+" "+i.d+" "+i.c).toLowerCase().includes(q.toLowerCase())&&(cat==="Toutes"||i.c===cat));
+ if(sort==="Bas")a=[...a].sort((x,y)=>x.p-y.p);if(sort==="Haut")a=[...a].sort((x,y)=>y.p-x.p);
+ return a.length?a.map(i=>`<article class="card"><div class="ph">${i.img?`<img src="${esc(i.img)}" alt="">`:`<span>${i.e}</span>`}</div><div class="bd"><span class="price">${i.p} $</span><h3>${esc(i.t)}</h3><small>${i.c} · vendu par ${esc(user(i.s).n)}</small><p>${esc(i.d)}</p>${i.s===S.me?"<small>Votre article</small>":buying===i.id?`<div class="form">${field("adr","Adresse", "text",me.adr||"")}${field("tel","Téléphone","tel",me.tel||"")}<select id="ocom">${opt(["Gombe","Limete","Lemba","Kalamu","Ngaliema","Masina","Matete","Mont-Ngafula"],me.com)}</select><small>Livraison : ${S.fee} $</small><select id="pay"><option value="w">Portefeuille (${money(me.w)})</option><option value="c">Espèces à la livraison</option></select>${btn("order","Confirmer l’achat",i.id,"p")}</div>`:btn("pick","Acheter",i.id,"p")}</div></article>`).join(""):"<p>Aucun article trouvé.</p>";
+}
+function ticket(o){
+ const i=getItem(o.item),seller=user(i.s),buyer=user(o.buyer),liv=o.liv?user(o.liv):null;
+ return `<article class="ticket"><h3>${esc(i.t)} — ${i.p} $ + ${o.fee} $</h3><small>Commande ${o.id} · ${esc(buyer.n)} → ${esc(seller.n)} · ${esc(o.adr)}, ${esc(o.com)} · Livreur : ${liv?esc(liv.n):"à désigner"}</small><ol class="steps">${ST.map((x,k)=>`<li class="${k<=o.st?"on":""}">${x}</li>`).join("")}</ol>${o.st===-1?"<p>Commande annulée.</p>":`<p><strong>Code de livraison :</strong> ${esc(o.code)}</p>`}${o.pb?`<p class="msg">Problème : ${esc(o.pb)}</p>`:""}</article>`;
+}
+function auth(){
+ const ins=mode==="Inscription";
+ return `<div class="hero"><i style="top:14px">👟</i><i style="top:42%">🎧</i><i style="bottom:10px">👜</i><h2>Vendez, achetez, <em>on livre</em></h2><p>Les bonnes affaires de Kinshasa, entre particuliers.</p></div>${tabs("mode",["Connexion","Inscription"],mode)}<h2>${ins?"Créer mon compte":"Se connecter"}</h2><div class="form">${ins?field("nom","Nom complet")+field("login","Identifiant")+field("tel","Téléphone","+243...")+field("adr","Adresse")+`<select id="com">${opt(["Gombe","Limete","Lemba","Kalamu","Ngaliema","Masina","Matete","Mont-Ngafula"],"Gombe")}</select><select id="role"><option value="client">Acheteur / vendeur</option><option value="livreur">Livreur</option></select>`:field("login","Identifiant")}<input id="pw" type="password" placeholder="${ins?"Mot de passe":"Mot de passe"}">${ins?`<label><input id="terms" type="checkbox"> J’accepte les règles Zooteka</label>`:""}${btn("auth",ins?"Créer mon compte":"Se connecter","","p")}</div><p>Essais : admin / admin123 · it / it123 · livreur / livreur123 · 123456 pour Amina/Jonas/Grâce.</p>`;
+}
+function clientView(me){
+ let h=tabs("tab",["Acheter","Vendre","Mes commandes"],tab);
+ if(tab==="Acheter")return h+`<div class="grid" style="grid-template-columns:1fr 180px 180px;margin:12px 0"><input id="search" type="search" value="${esc(q)}" placeholder="Rechercher"><select id="cat">${opt(["Toutes",...CAT],cat)}</select><select id="sort">${opt(["Recent","Bas","Haut"],sort==="Recent"?"Recent":sort)}</select></div><div class="grid" id="grid">${cards()}</div>`;
+ if(tab==="Vendre")return h+`<h2>Mettre un article en vente</h2><div class="form">${field("title","Titre")}<input id="price" type="number" min="1" placeholder="Prix en $"><select id="category">${opt(CAT,"Vêtements")}</select>${field("detail","État, taille, détails")}<label>Photo <input id="photo" type="file" accept="image/*"></label>${btn("sell","Publier l’article","","p")}</div>`;
+ return h+`<h2>Mes achats</h2>`+(S.orders.filter(o=>o.buyer===S.me).map(o=>ticket(o)).join("")||"<p>Aucun achat.</p>")+`<h2>Mes ventes</h2>`+(S.orders.filter(o=>getItem(o.item).s===S.me).map(o=>ticket(o)).join("")||"<p>Aucune vente.</p>");
+}
+function courierView(me){
+ const avail=S.orders.filter(o=>o.st===0);
+ return `<h2>Commandes disponibles</h2>`+(avail.map(o=>ticket(o)+btn("grab","Prendre cette commande",o.id,"p")).join("")||"<p>Aucune commande disponible.</p>")+`<h2>Valider une livraison</h2><div class="form">${field("code","Code ZOO-…")}${btn("check","Valider le code","","p")}</div><h2>Mes livraisons</h2>`+(S.orders.filter(o=>o.liv===S.me).map(o=>ticket(o)+(o.st===1?btn("take","J’ai récupéré le colis",o.id,"p"):o.st===2?"<p>Demandez le code à l’acheteur.</p>":"")).join("")||"<p>Aucune livraison attribuée.</p>");
+}
+function itView(){const s=S.orders;return `<h2>Tableau IT</h2><div class="kpi"><div><b>${s.length}</b><small>commandes</small></div><div><b>${s.filter(o=>o.pb).length}</b><small>problèmes</small></div><div><b>${s.filter(o=>o.st===3).length}</b><small>livrées</small></div></div><h2>Problèmes</h2>`+(s.filter(o=>o.pb).map(o=>ticket(o)+btn("solve","Résoudre",o.id,"p")).join("")||"<p>Aucun problème.</p>")+`<h2>Journal</h2>`+(S.log||[]).map(x=>`<p>${esc(x)}</p>`).join("")}
+function adminView(){
+ const s=S.orders,d=s.filter(o=>o.st===3);
+ return `<h2>Administration</h2><div class="kpi"><div><b>${S.users.length}</b><small>comptes</small></div><div><b>${d.length}</b><small>livrées</small></div><div><b>${d.reduce((n,o)=>n+getItem(o.item).p,0)} $</b><small>ventes</small></div></div><h2>Règles</h2><div class="form">${field("fee","Frais de livraison","number",S.fee)}${btn("fee","Enregistrer les frais")}</div><h2>Comptes</h2>`+S.users.map(u=>`<div class="row"><div><b>${esc(u.n)}</b> · ${R[u.r]}<br><small>${esc(u.login||u.tel||"")}</small></div><button data-a="block" data-id="${u.id}">${u.b?"Débloquer":"Bloquer"}</button></div>`).join("")+`<h2>Articles</h2>`+S.items.map(i=>`<div class="row"><span>${esc(i.t)} · ${i.p} $</span>${btn("remove","Retirer",i.id)}</div>`).join("")+`<h2>Journal</h2>`+(S.log||[]).map(x=>`<p>${esc(x)}</p>`).join("");
+}
+function walletView(me){
+ return `<div class="wallet"><small>Solde disponible</small><br><b>${money(me.w)}</b><p>Zooteka Wallet — Kinshasa</p></div><h2>Recharger ou retirer</h2><div class="form"><select id="op">${opt(["M-Pesa","Orange Money","Airtel Money","Afrimoney"],"M-Pesa")}</select>${field("mn","Numéro mobile money","tel",me.tel||"")}${field("amt","Montant","number","")}<div>${btn("in","Recharger","","p")} ${btn("outMoney","Retirer")}</div></div><h2>Historique</h2>`+(me.tx||[]).map(t=>`<div class="row"><span>${esc(t[1])}</span><b>${t[2]>0?"+":""}${money(t[2])}</b></div>`).join("")||"<p>Aucune opération.</p>";
+}
+function communityView(me){
+ const posts=S.posts.filter(p=>feed==="Tous"||p.u===me.id);
+ return `<h2>Communauté</h2><div class="form">${field("pt","Partagez votre expérience")}<select id="rating">${opt(["5","4","3","2","1"],"5")}</select>${btn("post","Publier","","p")}</div><nav>${btn("feed","Tous","",""+(feed==="Tous"?"p":""))}${btn("feed","Mes publications","",""+(feed==="Moi"?"p":""))}</nav>`+posts.map(p=>`<article class="post"><span class="av">${esc(user(p.u).n[0])}</span> <b>${esc(user(p.u).n)}</b><p>${"★".repeat(p.r)} ${esc(p.t)}</p><button data-a="like" data-id="${p.id}">${p.likes.includes(me.id)?"❤️":"🤍"} ${p.likes.length}</button><div>${p.com.map(c=>`<p><b>${esc(user(c.u).n)} :</b> ${esc(c.t)}</p>`).join("")}</div>${field("comment"+p.id,"Commenter")} ${btn("comment","Envoyer",p.id)}</article>`).join("")||"<p>Aucune publication.</p>";
+}
+function render(){
+ save();
+ const me=user(S.me);
+ $("#roles").innerHTML=me?`<small>${esc(me.n)} · ${R[me.r]}</small>${btn("out","Se déconnecter","","")}`:"";
+ if(!me){$("#app").innerHTML=auth();$("#dock")?.remove();return}
+ if(me.b){$("#app").innerHTML=`<p class="msg">Votre compte est bloqué.</p>`;return}
+ let content="";
+ if(page==="Portefeuille")content=walletView(me);
+ else if(page==="Communauté")content=communityView(me);
+ else if(page==="Profil")content=`<h2>${esc(me.n)}</h2><p>${R[me.r]} · ${me.com||""}</p><div class="form">${field("bio","Votre bio","text",me.bio||"")}${btn("saveBio","Enregistrer")}</div><h2>Appeler un membre</h2>`+S.users.filter(u=>u.id!==me.id&&!u.b).map(u=>`<div class="row"><span>${esc(u.n)} · ${R[u.r]}</span>${btn("call","📞 Appeler",u.id,"p")}</div>`).join("")+`<h2>Notifications</h2>`+((me.nt||[]).length?(me.nt||[]).map(n=>`<p>${esc(n)}</p>`).join(""):"<p>Aucune notification.</p>");
+ else content=views[me.r](me);
+ $("#app").innerHTML=(msg?`<p class="msg">${esc(msg)}</p>`:"")+content;
+ let dock=$("#dock");if(dock)dock.remove();
+ document.body.insertAdjacentHTML("beforeend",`<nav id="dock">${[['','🏠','Accueil'],['Communauté','👥','Social'],['Portefeuille','👛','Portefeuille'],['Profil','👤','Profil']].map(x=>`<button data-a="nav" data-id="${x[0]}" aria-pressed="${x[0]===page}">${x[1]}<br><small>${x[2]}</small></button>`).join("")}</nav>`);
+ msg="";
+}
+const views={client:clientView,livreur:courierView,it:itView,admin:adminView};
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-a]");if(!b)return;
+ const a=b.dataset.a,n=+b.dataset.id;
+ if(a==="mode"){mode=b.dataset.id;render()}
+ if(a==="tab"){tab=b.dataset.id;buying=0;render()}
+ if(a==="nav"){page=b.dataset.id;render()}
+ if(a==="out"){S.me=0;page="";render()}
+ if(a==="auth"){
+  const ins=mode==="Inscription",login=val("#login"),pw=$("#pw").value;
+  if(ins){
+   if(!val("#nom")||login.length<3||pw.length<6)return toast("Renseignez tous les champs.");
+   if(!$("#terms").checked)return toast("Acceptez les règles.");
+   if(S.users.some(u=>u.login===norm(login)||u.tel===val("#tel")))return toast("Ce compte existe déjà.");
+   const id=Date.now();S.users.push({id,n:val("#nom"),r:val("#role"),ok:val("#role")==="client",login:norm(login),pw,com:val("#com"),adr:val("#adr"),tel:val("#tel"),w:0,nt:[]});S.me=id;log("Compte créé : "+val("#nom"));
+  }else{
+   const u=S.users.find(u=>norm(u.login||"")===norm(login)&&u.pw===pw);
+   if(!u)return toast("Identifiant ou mot de passe incorrect.");
+   if(u.b)return toast("Compte bloqué.");
+   S.me=u.id;
+  }
+  render();
+ }
+ if(a==="pick"){buying=n;render()}
+ if(a==="order"){
+  const i=getItem(n),me=user(S.me),total=i.p+S.fee;
+  if(!val("#adr")||!val("#tel"))return toast("Adresse et téléphone requis.");
+  if(val("#pay")==="w"&&(me.w||0)<total)return toast("Solde insuffisant.");
+  if(val("#pay")==="w")move(me.id,-total,"Paiement commande ZOO-"+n);
+  i.ok=false;S.orders.push({id:1001+S.orders.length,item:n,buyer:S.me,liv:0,adr:val("#adr"),tel:val("#tel"),com:val("#ocom"),st:0,fee:S.fee,pay:val("#pay"),pb:"",code:"ZOO-"+Math.random().toString(36).slice(2,8).toUpperCase()});
+  buying=0;tab="Mes commandes";log("Commande créée");render();
+ }
+ if(a==="sell"){const t=val("#title"),p=+val("#price"),c=val("#category");if(!t||p<=0)return toast("Titre et prix requis.");S.items.unshift({id:Date.now(),t,d:val("#detail"),p,c,s:S.me,e:ICO[CAT.indexOf(c)]||"📦",img:photo,ok:true});photo="";tab="Acheter";log("Article publié");render()}
+ if(a==="grab"){const o=S.orders.find(o=>o.id===n);o.liv=S.me;o.st=1;log("Commande "+n+" attribuée");render()}
+ if(a==="take"){const o=S.orders.find(o=>o.id===n);o.st=2;log("Colis "+n+" récupéré");render()}
+ if(a==="check"){const code=val("#code").toUpperCase();const o=S.orders.find(o=>o.code===code&&o.liv===S.me);if(!o)return toast("Code invalide.");if(o.st!==2)return toast("Récupérez d’abord le colis.");o.st=3;const seller=getItem(o.item).s;if(o.pay==="w"){move(seller,getItem(o.item).p*.95,"Vente livrée");move(S.me,o.fee,"Livraison validée")}log("Livraison "+o.id+" validée");render()}
+ if(a==="fee"){S.fee=Math.max(0,+val("#fee")||0);render()}
+ if(a==="remove"){getItem(n).ok=false;render()}
+ if(a==="block"){const u=user(n);u.b=!u.b;render()}
+ if(a==="solve"){S.orders.find(o=>o.id===n).pb="";render()}
+ if(a==="in"||a==="outMoney"){const me=user(S.me),amount=Math.round(+val("#amt")*100)/100;if(!(amount>0))return toast("Montant invalide.");if(a==="outMoney"&&amount>(me.w||0))return toast("Solde insuffisant.");move(me.id,a==="in"?amount:-amount,(a==="in"?"Recharge ":"Retrait ")+"mobile money");render()}
+ if(a==="post"){const t=val("#pt");if(!t)return toast("Écrivez une expérience.");S.posts.unshift({id:Date.now(),u:S.me,r:+val("#rating"),t,likes:[],com:[]});render()}
+ if(a==="like"){const p=S.posts.find(p=>p.id===n),k=p.likes.indexOf(S.me);k<0?p.likes.push(S.me):p.likes.splice(k,1);render()}
+ if(a==="comment"){const p=S.posts.find(p=>p.id===n),t=val("#comment"+n);if(t)p.com.push({u:S.me,t});render()}
+ if(a==="feed"){feed=b.textContent.trim();render()}
+ if(a==="saveBio"){user(S.me).bio=val("#bio");msg="Profil enregistré.";render()}
+ if(a==="call"){const u=user(n);document.body.insertAdjacentHTML("beforeend",`<div id="call" role="dialog"><div class="av">${esc(u.n[0])}</div><h2>${esc(u.n)}</h2><p>Appel simulé : aucun son n’est transmis.</p><button data-a="endCall" style="background:#d93843;color:#fff">Raccrocher</button></div>`)}
+ if(a==="endCall")$("#call")?.remove();
+});
+document.addEventListener("input",e=>{
+ if(e.target.id==="search"){q=e.target.value;$("#grid")&&( $("#grid").innerHTML=cards())}
+ if(e.target.id==="cat"){}
+});
+document.addEventListener("change",async e=>{
+ const t=e.target;
+ if(t.id==="cat"){cat=t.value;$("#grid")&&( $("#grid").innerHTML=cards())}
+ if(t.id==="sort"){sort=t.value;$("#grid")&&( $("#grid").innerHTML=cards())}
+ if(t.id==="photo"&&t.files[0]){
+  const f=t.files[0],r=new FileReader();r.onload=()=>photo=r.result;r.readAsDataURL(f);
+ }
+});
+render();
+</script>
 </body>
 </html>
