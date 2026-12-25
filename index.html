@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2a1f9e">
+  <meta name="description" content="Zooteka prépare sa marketplace locale pour acheter et vendre à Kinshasa.">
+  <title>Zooteka — bientôt à Kinshasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;600;800&display=swap">
+  <style>
+    :root{--bg:#f1f3f9;--card:#fff;--ink:#17163a;--mut:#5d5c7a;--pri:#3b2fc9;--tag:#ffb627;--line:#d9dbea}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Bricolage Grotesque",system-ui,sans-serif}
+    header,main,footer{max-width:960px;margin:auto;padding:16px}
+    header{display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--pri);font-size:1.55rem;font-weight:800}
+    .brand svg{width:44px}
+    .status{border:1px solid var(--line);border-radius:999px;padding:7px 12px;color:var(--mut);font-size:.85rem}
+    .hero{position:relative;overflow:hidden;margin:22px 0 18px;padding:clamp(28px,6vw,58px);border-radius:26px;background:linear-gradient(135deg,#2a1f9e,#713bc6);color:#fff}
+    .hero h1{max-width:650px;margin:0 0 12px;font-size:clamp(2.2rem,7vw,4.4rem);line-height:1.04;letter-spacing:-.04em}
+    .hero h1 em{color:var(--tag);font-style:normal}
+    .hero p{max-width:560px;color:#e3e0ff;font-size:1.1rem}
+    .hero .icons{position:absolute;right:7%;top:24%;font-size:clamp(2rem,5vw,3.8rem);filter:drop-shadow(0 8px 14px #0003)}
+    .hero .icons span{display:block;animation:float 2.4s ease-in-out infinite alternate}
+    .hero .icons span:nth-child(2){animation-delay:-.8s}.hero .icons span:nth-child(3){animation-delay:-1.6s}
+    .intro{margin:36px 0 16px}.intro h2{font-size:1.8rem;margin-bottom:6px}.intro p{color:var(--mut)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .card{padding:20px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 18px #17163a0c}
+    .icon{font-size:2rem}.card h3{margin:10px 0 6px}.card p{margin:0;color:var(--mut)}
+    .notice{margin:24px 0;padding:16px 18px;border-left:4px solid var(--tag);border-radius:10px;background:#fff3c4}
+    footer{padding-top:30px;padding-bottom:30px;color:var(--mut);font-size:.9rem}
+    @keyframes float{to{transform:translateY(-10px) rotate(8deg)}}
+    @media(max-width:640px){header,main,footer{padding:12px}.hero{padding:28px 20px}.hero .icons{right:12px;top:auto;bottom:15px;opacity:.72}.grid{grid-template-columns:1fr}.status{font-size:.75rem}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="4" y="4" width="92" height="92" rx="26" fill="#3b2fc9"/><path d="M28 31H71L29 69H72" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><circle cx="28" cy="31" r="8" fill="#ffb627"/><circle cx="72" cy="69" r="8" fill="#ffb627"/></svg>
+      Zooteka
+    </div>
+    <span class="status">Ouverture en préparation</span>
+  </header>
+  <main>
+    <section class="hero">
+      <h1>Les bonnes affaires trouvent <em>leur place.</em></h1>
+      <p>Zooteka prépare une marketplace de proximité pour acheter et vendre entre particuliers à Kinshasa.</p>
+      <div class="icons" aria-hidden="true"><span>👟</span><span>🎧</span><span>👜</span></div>
+    </section>
+    <section class="intro">
+      <h2>Une nouvelle façon de vendre local</h2>
+      <p>Un espace pensé pour les vendeurs, les acheteurs et les livreurs de Kinshasa.</p>
+    </section>
+    <section class="grid" aria-label="Fonctionnalités prévues">
+      <article class="card"><div class="icon" aria-hidden="true">🛍️</div><h3>Articles de particuliers</h3><p>Vêtements, électronique, maison et trouvailles du quotidien.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📍</div><h3>Près de chez vous</h3><p>Une expérience conçue autour des communes de Kinshasa.</p></article>
+      <article class="card"><div class="icon" aria-hidden="true">📦</div><h3>Livraison suivie</h3><p>Un parcours de livraison sécurisé est en préparation.</p></article>
+    </section>
+    <p class="notice"><strong>Version de lancement :</strong> les comptes, annonces, commandes et paiements ne sont pas encore activés sur cette page. Ils seront disponibles après la mise en service de l’API et de la base de données.</p>
+  </main>
+  <footer>© Zooteka · Kinshasa</footer>
+</body>
+</html>
